@@ -2,8 +2,6 @@
 
 A Spring Boot API
 
-Deployed on AWS EC2.
-
 Documentation available
 
 ## Running instructions
