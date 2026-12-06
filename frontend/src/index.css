@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #2563eb;
+    --color-navy: #172554;
+    --color-background: #f1f5f9;
+    --color-surface: #ffffff;
+    --color-border: #dbeafe;
+    --color-text-main: #1e293b;
+    --color-text-muted: #64748b;
+
+    --font-sans: "Inter", sans-serif;
+    --font-heading: "Manrope", sans-serif;
+
+    --text-heading: 3rem;
+    --text-body: 1.125rem;
+    --text-small: 0.875rem;
+
+    --color-error: #9b3d3d;
+
+    --spacing-padding: 3em;
+    --spacing-section: 4rem;
+    --spacing-section-lg: 7rem;
+}
+
+@layer base {
+    body {
+        @apply bg-background text-text-main antialiased font-sans;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-heading font-bold;
+    }
+}
