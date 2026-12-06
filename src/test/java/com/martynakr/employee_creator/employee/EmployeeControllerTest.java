@@ -32,7 +32,11 @@ class EmployeeControllerTest extends BaseIntegrationTest {
                 .statusCode(200)
                 .body("content", hasSize(2))
                 .body("content.personalEmail", hasItem("ada@example.com"))
-                .body("content.personalEmail", hasItem("alan@example.com"));
+                .body("content.personalEmail", hasItem("alan@example.com"))
+                .body("page.size", equalTo(10))
+                .body("page.number", equalTo(0))
+                .body("page.totalElements", equalTo(2))
+                .body("page.totalPages", equalTo(1));
     }
 
     @Test

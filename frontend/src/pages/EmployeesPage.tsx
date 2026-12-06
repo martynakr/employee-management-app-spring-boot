@@ -1,26 +1,48 @@
 import { useEmployees } from "../hooks/useEmployees";
 import H1 from "../components/typography/H1/H1";
 import EmployeeList from "../components/EmployeeList/EmployeeList";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Searchbar from "../components/Form/Searchbar/Searchbar";
 import Loader from "../components/Loader/Loader";
+import Pagination from "../components/Pagination/Pagination";
 
 const EmployeesPage = () => {
     const [search, setSearch] = useState("");
-    const { data: employeesPage, isLoading, error } = useEmployees({ search });
+    const [page, setPage] = useState(0);
+    const { data: employeesPage, isLoading, error } = useEmployees({ search, page });
+
+    const handleSearch = useCallback((value: string) => {
+        setSearch(value);
+        setPage(0);
+    }, []);
+
+    const handlePageChange = (newPage: number) => {
+        setPage(newPage);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
     return (
         <div>
             <div className="flex items-center justify-between">
                 <H1>Employees</H1>
-                <Searchbar onSearch={setSearch} label="Search for employees" />
+                <Searchbar onSearch={handleSearch} label="Search for employees" />
             </div>
 
             {isLoading && <Loader label="Loading employees..." />}
             {error && (
                 <p className="py-12 text-center text-error">{error.message}</p>
             )}
-            {employeesPage && <EmployeeList employees={employeesPage.content} />}
+            {employeesPage && (
+                <>
+                    <EmployeeList employees={employeesPage.content} />
+                    <Pagination
+                        className="mt-8"
+                        currentPage={page}
+                        totalPages={employeesPage.page.totalPages}
+                        onPageChange={handlePageChange}
+                    />
+                </>
+            )}
         </div>
     );
 };
