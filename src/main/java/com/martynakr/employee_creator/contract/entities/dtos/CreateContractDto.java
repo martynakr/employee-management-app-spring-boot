@@ -17,10 +17,6 @@ import java.math.BigDecimal;
 public class CreateContractDto {
 
     @NotNull
-    @Min(1)
-    private Long employeeId;
-
-    @NotNull
     private LocalDate startDate;
 
     private LocalDate endDate;
@@ -40,10 +36,6 @@ public class CreateContractDto {
     @NotNull
     @ValueOfEnum(enumClass = EmploymentBasis.class)
     private String employmentBasis;
-
-    public Long getEmployeeId() {
-        return employeeId;
-    }
 
     public LocalDate getStartDate() {
         return startDate;

@@ -1,30 +1,48 @@
 package com.martynakr.employee_creator.contract;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.martynakr.employee_creator.common.exceptions.ConflictException;
+import com.martynakr.employee_creator.common.exceptions.NotFoundException;
+import com.martynakr.employee_creator.contract.entities.Contract;
+import com.martynakr.employee_creator.contract.entities.ContractType;
+import com.martynakr.employee_creator.contract.entities.EmploymentBasis;
 import com.martynakr.employee_creator.contract.entities.dtos.ContractResponseDto;
 import com.martynakr.employee_creator.contract.entities.dtos.CreateContractDto;
+import com.martynakr.employee_creator.employee.EmployeeRepository;
+import com.martynakr.employee_creator.employee.entities.Employee;
 
 @Service
 public class ContractService {
 
     private final ContractRepository contractRepository;
+    private final EmployeeRepository employeeRepository;
 
-    public ContractService(ContractRepository contractRepository) {
+    public ContractService(ContractRepository contractRepository, EmployeeRepository employeeRepository) {
         this.contractRepository = contractRepository;
+        this.employeeRepository = employeeRepository;
     }
 
-    public ContractResponseDto create(CreateContractDto data) {
+    @Transactional
+    public ContractResponseDto create(Long employeeId, CreateContractDto data) {
+        Employee employee = this.employeeRepository.findById(employeeId)
+                .orElseThrow(() -> new NotFoundException("Employee with id: " + employeeId + " not found"));
 
-        // make sure employee exists
-        boolean hasOverlappingContract = false;
-        if (data.getEndDate() == null) {
-            hasOverlappingContract = this.contractRepository.hasContractActiveFrom(data.getEmployeeId(),
-                    data.getStartDate());
+        if (this.contractRepository.hasOverlappingContract(employeeId, data.getStartDate(), data.getEndDate())) {
+            throw new ConflictException("Employee with id: " + employeeId
+                    + " already has a contract overlapping these dates");
         }
 
-        
+        Contract contract = new Contract();
+        contract.setEmployee(employee);
+        contract.setStartDate(data.getStartDate());
+        contract.setEndDate(data.getEndDate());
+        contract.setContractType(ContractType.valueOf(data.getContractType()));
+        contract.setEmploymentBasis(EmploymentBasis.valueOf(data.getEmploymentBasis()));
+        contract.setHoursPerWeek(data.getHoursPerWeek());
+        contract.setSalary(data.getSalary());
 
-        return null;
+        return ContractResponseDto.from(this.contractRepository.save(contract));
     }
 }

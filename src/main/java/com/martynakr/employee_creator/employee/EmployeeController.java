@@ -3,6 +3,9 @@ package com.martynakr.employee_creator.employee;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.martynakr.employee_creator.contract.ContractService;
+import com.martynakr.employee_creator.contract.entities.dtos.ContractResponseDto;
+import com.martynakr.employee_creator.contract.entities.dtos.CreateContractDto;
 import com.martynakr.employee_creator.employee.dtos.CreateEmployeeDto;
 import com.martynakr.employee_creator.employee.dtos.EmployeeDetailsDto;
 import com.martynakr.employee_creator.employee.dtos.EmployeeSummaryDto;
@@ -27,9 +30,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class EmployeeController {
 
     private final EmployeeService employeeService;
+    private final ContractService contractService;
 
-    public EmployeeController(EmployeeService employeeService) {
+    public EmployeeController(EmployeeService employeeService, ContractService contractService) {
         this.employeeService = employeeService;
+        this.contractService = contractService;
     }
 
     @GetMapping
@@ -47,6 +52,13 @@ public class EmployeeController {
     @PostMapping
     public ResponseEntity<EmployeeSummaryDto> createEmployee(@Valid @RequestBody CreateEmployeeDto data) {
         EmployeeSummaryDto created = this.employeeService.create(data);
+        return new ResponseEntity<>(created, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/{id}/contracts")
+    public ResponseEntity<ContractResponseDto> createContract(@PathVariable Long id,
+            @Valid @RequestBody CreateContractDto data) {
+        ContractResponseDto created = this.contractService.create(id, data);
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
 

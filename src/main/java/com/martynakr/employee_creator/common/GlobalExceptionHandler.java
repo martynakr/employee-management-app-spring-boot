@@ -34,7 +34,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(res, HttpStatus.CONFLICT);
     }
 
-    // Safety net for unique-constraint races (two requests passing the exists check at the same time)
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiExceptionResponse> handleDataIntegrityViolationException(
             DataIntegrityViolationException ex, HttpServletRequest req) {

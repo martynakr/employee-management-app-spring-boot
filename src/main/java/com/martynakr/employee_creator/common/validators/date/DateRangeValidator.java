@@ -9,7 +9,6 @@ public class DateRangeValidator implements ConstraintValidator<ValidDateRange, C
 
     @Override
     public boolean isValid(CreateContractDto value, ConstraintValidatorContext context) {
-        // missing dates are handled by @NotNull on the fields
         if (value == null || value.getStartDate() == null || value.getEndDate() == null) {
             return true;
         }
