@@ -40,6 +40,131 @@ class EmployeeControllerTest extends BaseIntegrationTest {
     }
 
     @Test
+    void getAllEmployees_searchByFirstName_returnsMatches() {
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+        saveEmployee("Alan", "Turing", "alan@example.com");
+        saveEmployee("Grace", "Hopper", "grace@example.com");
+
+        given()
+                .queryParam("search", "al")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content", hasSize(1))
+                .body("content[0].firstName", equalTo("Alan"))
+                .body("page.totalElements", equalTo(1));
+    }
+
+    @Test
+    void getAllEmployees_searchByLastName_returnsMatches() {
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+        saveEmployee("Grace", "Hopper", "grace@example.com");
+
+        given()
+                .queryParam("search", "hop")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content", hasSize(1))
+                .body("content[0].lastName", equalTo("Hopper"));
+    }
+
+    @Test
+    void getAllEmployees_searchMatchesFirstOrLastName() {
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+        saveEmployee("Grace", "Adams", "grace@example.com");
+        saveEmployee("Alan", "Turing", "alan@example.com");
+
+        given()
+                .queryParam("search", "ada")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content", hasSize(2))
+                .body("content.firstName", hasItem("Ada"))
+                .body("content.firstName", hasItem("Grace"));
+    }
+
+    @Test
+    void getAllEmployees_searchIsCaseInsensitiveAndTrimmed() {
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+
+        given()
+                .queryParam("search", "  LOVE  ")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content", hasSize(1))
+                .body("content[0].lastName", equalTo("Lovelace"));
+    }
+
+    @Test
+    void getAllEmployees_searchWithNoMatches_returnsEmptyPage() {
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+
+        given()
+                .queryParam("search", "zzz")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content", empty())
+                .body("page.totalElements", equalTo(0));
+    }
+
+    @Test
+    void getAllEmployees_blankSearch_returnsAllEmployees() {
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+        saveEmployee("Alan", "Turing", "alan@example.com");
+
+        given()
+                .queryParam("search", "   ")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content", hasSize(2));
+    }
+
+    @Test
+    void getAllEmployees_searchTreatsWildcardsAsText() {
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+
+        given()
+                .queryParam("search", "%")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content", empty());
+    }
+
+    @Test
+    void getAllEmployees_searchIsPaginated() {
+        for (int i = 0; i < 3; i++) {
+            saveEmployee("Sam" + i, "Smith", "sam" + i + "@example.com");
+        }
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+
+        given()
+                .queryParam("search", "smith")
+                .queryParam("size", 2)
+                .queryParam("page", 1)
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content", hasSize(1))
+                .body("page.number", equalTo(1))
+                .body("page.totalElements", equalTo(3))
+                .body("page.totalPages", equalTo(2));
+    }
+
+    @Test
     void getEmployee_returnsEmployeeWithContracts() {
         Employee employee = saveEmployee("Ada", "Lovelace", "ada@example.com");
 

@@ -109,7 +109,7 @@ With the backend running:
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/employees?page=0&size=10` | List employees (paginated) |
+| `GET` | `/employees?search=ada&page=0&size=10` | List employees (paginated), optionally searching by first or last name |
 | `GET` | `/employees/{id}` | Get one employee with their contracts |
 | `POST` | `/employees` | Create an employee |
 | `POST` | `/employees/{id}/contracts` | Add a contract to an employee |
@@ -143,7 +143,7 @@ When a contract is created:
 
 ### Other improvements
 
-- Search and filter employees by name or email
+- Search employees by email, and by full name (e.g. "Ada Lovelace")
 - A contracts page listing all contracts, with filters (type, basis, active/ended)
 - Edit and end contracts, and update or archive employees
 - Deploy the app and run the tests in CI (e.g. GitHub Actions)

@@ -22,8 +22,14 @@ public class EmployeeService {
         this.employeeRepository = repo;
     }
 
-    public Page<EmployeeSummaryDto> getAll(Pageable pageable) {
-        Page<Employee> employees = this.employeeRepository.findAll(pageable);
+    public Page<EmployeeSummaryDto> getAll(String search, Pageable pageable) {
+        if (search == null || search.isBlank()) {
+            return EmployeeSummaryDto.from(this.employeeRepository.findAll(pageable));
+        }
+
+        String term = search.trim();
+        Page<Employee> employees = this.employeeRepository
+                .findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(term, term, pageable);
         return EmployeeSummaryDto.from(employees);
     }
 

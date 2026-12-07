@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/employees")
@@ -40,8 +41,9 @@ public class EmployeeController {
 
     @GetMapping
     public ResponseEntity<PagedModel<EmployeeSummaryDto>> getAllEmployees(
+            @RequestParam(required = false) String search,
             @PageableDefault(size = 10) Pageable pageable) {
-        Page<EmployeeSummaryDto> employeePage = this.employeeService.getAll(pageable);
+        Page<EmployeeSummaryDto> employeePage = this.employeeService.getAll(search, pageable);
         return ResponseEntity.ok(new PagedModel<>(employeePage));
     }
 

@@ -2,6 +2,8 @@ package com.martynakr.employee_creator.employee;
 
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -12,6 +14,9 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     boolean existsByPersonalEmail(String email);
 
     boolean existsByWorkEmail(String email);
+
+    Page<Employee> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName,
+            String lastName, Pageable pageable);
 
     @Query("""
             SELECT e
