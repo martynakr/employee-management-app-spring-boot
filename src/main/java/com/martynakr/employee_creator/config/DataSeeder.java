@@ -19,7 +19,7 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         if (employeeFactory.isTableEmpty()) {
-            for (int i = 0; i < 20; i++) {
+            for (int i = 0; i < 80; i++) {
                 employeeFactory.create();
             }
         }

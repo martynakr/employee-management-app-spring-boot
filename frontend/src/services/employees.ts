@@ -1,4 +1,4 @@
-import { apiRequest, type Page } from "./api";
+import { apiRequest, type Page, type SortDirection } from "./api";
 
 export type ContractType = "PERMANENT" | "CONTRACT";
 export type EmploymentBasis = "FULL_TIME" | "PART_TIME";
@@ -29,11 +29,16 @@ export interface GetEmployeesParams {
     search?: string;
     page?: number;
     size?: number;
+    sort?: SortDirection;
 }
 
-export async function getEmployees({ search, page = 0, size = 10 }: GetEmployeesParams = {}) {
+export async function getEmployees({ search, page = 0, size = 10, sort }: GetEmployeesParams = {}) {
     const params = new URLSearchParams({ page: String(page), size: String(size) });
     if (search) params.set("search", search);
+    if (sort) {
+        params.append("sort", `firstName,${sort}`);
+        params.append("sort", `lastName,${sort}`);
+    }
 
     try {
         return await apiRequest<Page<Employee>>(`/employees?${params}`);

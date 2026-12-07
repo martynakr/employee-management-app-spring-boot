@@ -1,3 +1,5 @@
+export type SortDirection = "asc" | "desc";
+
 export interface Page<T> {
     content: T[];
     page: {

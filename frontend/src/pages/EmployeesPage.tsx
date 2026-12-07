@@ -5,16 +5,28 @@ import { useCallback, useState } from "react";
 import Searchbar from "../components/Form/Searchbar/Searchbar";
 import Loader from "../components/Loader/Loader";
 import Pagination from "../components/Pagination/Pagination";
+import Sort from "../components/Sort/Sort";
+import type { SortDirection } from "../services/api";
 
 const EmployeesPage = () => {
     const [search, setSearch] = useState("");
     const [page, setPage] = useState(0);
-    const { data: employeesPage, isLoading, error } = useEmployees({ search, page });
+    const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
+    const {
+        data: employeesPage,
+        isLoading,
+        error,
+    } = useEmployees({ search, page, sort: sortDirection });
 
     const handleSearch = useCallback((value: string) => {
         setSearch(value);
         setPage(0);
     }, []);
+
+    const handleSortChange = (direction: SortDirection) => {
+        setSortDirection(direction);
+        setPage(0);
+    };
 
     const handlePageChange = (newPage: number) => {
         setPage(newPage);
@@ -25,7 +37,11 @@ const EmployeesPage = () => {
         <div>
             <div className="flex items-center justify-between">
                 <H1>Employees</H1>
-                <Searchbar onSearch={handleSearch} label="Search for employees" />
+
+                <Searchbar
+                    onSearch={handleSearch}
+                    label="Search for employees"
+                />
             </div>
 
             {isLoading && <Loader label="Loading employees..." />}

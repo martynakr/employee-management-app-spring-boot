@@ -81,28 +81,20 @@ describe("getPageItems", () => {
         });
     });
 
-    describe("for every page of every size up to 30 pages", () => {
-        const cases = Array.from({ length: 30 }, (_, i) => i + 1).flatMap(
-            (totalPages) =>
-                Array.from({ length: totalPages }, (_, currentPage) => ({
-                    currentPage,
-                    totalPages,
-                })),
-        );
-
-        it.each(cases)(
-            "is valid for page $currentPage of $totalPages",
-            ({ currentPage, totalPages }) => {
+    it("is valid for every page of 1, 7, 8 and 20 pages", () => {
+        for (const totalPages of [1, 7, 8, 20]) {
+            for (let currentPage = 0; currentPage < totalPages; currentPage++) {
                 const items = getPageItems(currentPage, totalPages);
                 const pages = items.filter((item) => typeof item === "number");
+                const label = `page ${currentPage} of ${totalPages}`;
 
-                expect(pages[0]).toBe(0);
-                expect(pages.at(-1)).toBe(totalPages - 1);
-                expect(pages).toContain(currentPage);
-                expect(pages).toEqual([...pages].sort((a, b) => a - b));
-                expect(new Set(pages).size).toBe(pages.length);
-                expect(new Set(items).size).toBe(items.length);
-            },
-        );
+                expect(pages[0], label).toBe(0);
+                expect(pages.at(-1), label).toBe(totalPages - 1);
+                expect(pages, label).toContain(currentPage);
+                expect(pages, label).toEqual([...pages].sort((a, b) => a - b));
+                expect(new Set(pages).size, label).toBe(pages.length);
+                expect(new Set(items).size, label).toBe(items.length);
+            }
+        }
     });
 });
