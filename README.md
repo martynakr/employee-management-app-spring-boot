@@ -1,5 +1,8 @@
 # Employee Management App
 
+[![Backend CI](https://github.com/martynakr/employee-management-app-spring-boot/actions/workflows/backend.yml/badge.svg)](https://github.com/martynakr/employee-management-app-spring-boot/actions/workflows/backend.yml)
+[![Frontend CI](https://github.com/martynakr/employee-management-app-spring-boot/actions/workflows/frontend.yml/badge.svg)](https://github.com/martynakr/employee-management-app-spring-boot/actions/workflows/frontend.yml)
+
 A Spring Boot REST API for managing employees and their employment contracts, with a React frontend.
 
 - Create and list employees (each new employee gets a generated work email, e.g. `Ada.Lovelace@company.com`)

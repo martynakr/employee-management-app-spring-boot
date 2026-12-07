@@ -1,0 +1,33 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "frontend/**"
+      - "**.md"
+      - ".vscode/**"
+      - ".github/workflows/frontend.yml"
+  pull_request:
+    paths-ignore:
+      - "frontend/**"
+      - "**.md"
+      - ".vscode/**"
+      - ".github/workflows/frontend.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Build and test
+        run: ./mvnw -B verify

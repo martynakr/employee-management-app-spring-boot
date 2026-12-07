@@ -1,5 +1,4 @@
 import Input from "../Input/Input";
-import Button from "../../Button/Button";
 import Form from "../Form";
 import { useForm, useWatch } from "react-hook-form";
 import { searchSchema, type SearchFormValues } from "./searchSchema";

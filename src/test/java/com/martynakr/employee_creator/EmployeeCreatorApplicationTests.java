@@ -1,10 +1,8 @@
 package com.martynakr.employee_creator;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class EmployeeCreatorApplicationTests {
+class EmployeeCreatorApplicationTests extends BaseIntegrationTest {
 
 	@Test
 	void contextLoads() {
