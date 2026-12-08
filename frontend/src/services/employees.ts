@@ -11,6 +11,7 @@ export interface Contract {
     employmentBasis: EmploymentBasis;
     hoursPerWeek: number;
     salary: number;
+    expiringSoon: boolean;
 }
 
 export interface Employee {

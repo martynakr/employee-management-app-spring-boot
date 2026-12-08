@@ -9,6 +9,7 @@ import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.nullValue;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -84,6 +85,27 @@ class EmployeeContractsTest extends BaseIntegrationTest {
                 .body("contracts", hasSize(1))
                 .body("contracts[0].startDate", equalTo("2027-01-01"))
                 .body("contracts[0]", not(hasKey("employee")));
+    }
+
+    @Test
+    void contract_expiringSoon_isTrueOnlyWhenEndDateIsWithin30Days() {
+        LocalDate today = LocalDate.now();
+
+        postContract(employee.getId(), contract(today.minusDays(400).toString(), today.minusDays(1).toString()))
+                .statusCode(201)
+                .body("expiringSoon", equalTo(false));
+
+        postContract(employee.getId(), contract(today.toString(), today.plusDays(30).toString()))
+                .statusCode(201)
+                .body("expiringSoon", equalTo(true));
+
+        postContract(employee.getId(), contract(today.plusDays(31).toString(), today.plusDays(60).toString()))
+                .statusCode(201)
+                .body("expiringSoon", equalTo(false));
+
+        postContract(employee.getId(), contract(today.plusDays(61).toString(), null))
+                .statusCode(201)
+                .body("expiringSoon", equalTo(false));
     }
 
     @Test

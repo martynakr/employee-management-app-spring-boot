@@ -6,7 +6,7 @@ public class EmployeeFactoryOptions {
     String personalEmail;
     String workEmail;
 
-    public EmployeeFactoryOptions(Builder builder) {
+    private EmployeeFactoryOptions(Builder builder) {
         this.firstName = builder.firstName;
         this.lastName = builder.lastName;
         this.personalEmail = builder.personalEmail;

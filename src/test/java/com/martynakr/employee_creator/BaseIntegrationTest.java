@@ -1,5 +1,8 @@
 package com.martynakr.employee_creator;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -9,6 +12,9 @@ import org.springframework.test.context.ActiveProfiles;
 import org.testcontainers.mysql.MySQLContainer;
 
 import com.martynakr.employee_creator.contract.ContractRepository;
+import com.martynakr.employee_creator.contract.entities.Contract;
+import com.martynakr.employee_creator.contract.entities.ContractType;
+import com.martynakr.employee_creator.contract.entities.EmploymentBasis;
 import com.martynakr.employee_creator.employee.EmployeeRepository;
 import com.martynakr.employee_creator.employee.entities.Employee;
 
@@ -49,5 +55,17 @@ public abstract class BaseIntegrationTest {
         employee.setPersonalEmail(personalEmail);
         employee.setWorkEmail((firstName + "." + lastName + "@company.com").toLowerCase());
         return employeeRepository.save(employee);
+    }
+
+    protected Contract saveContract(Employee employee, LocalDate startDate, LocalDate endDate) {
+        Contract contract = new Contract();
+        contract.setEmployee(employee);
+        contract.setStartDate(startDate);
+        contract.setEndDate(endDate);
+        contract.setContractType(endDate == null ? ContractType.PERMANENT : ContractType.CONTRACT);
+        contract.setEmploymentBasis(EmploymentBasis.FULL_TIME);
+        contract.setHoursPerWeek(38);
+        contract.setSalary(new BigDecimal("85000.00"));
+        return contractRepository.save(contract);
     }
 }

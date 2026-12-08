@@ -2,12 +2,19 @@ package com.martynakr.employee_creator.contract;
 
 import java.time.LocalDate;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import com.martynakr.employee_creator.contract.entities.Contract;
 
 public interface ContractRepository extends JpaRepository<Contract, Long> {
+
+    @Override
+    @EntityGraph(attributePaths = "employee")
+    Page<Contract> findAll(Pageable pageable);
 
     @Query("""
             SELECT COUNT(c) > 0

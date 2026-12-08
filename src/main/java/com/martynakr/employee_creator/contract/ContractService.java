@@ -1,5 +1,7 @@
 package com.martynakr.employee_creator.contract;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -9,6 +11,7 @@ import com.martynakr.employee_creator.contract.entities.Contract;
 import com.martynakr.employee_creator.contract.entities.ContractType;
 import com.martynakr.employee_creator.contract.entities.EmploymentBasis;
 import com.martynakr.employee_creator.contract.entities.dtos.ContractResponseDto;
+import com.martynakr.employee_creator.contract.entities.dtos.ContractSummaryDto;
 import com.martynakr.employee_creator.contract.entities.dtos.CreateContractDto;
 import com.martynakr.employee_creator.employee.EmployeeRepository;
 import com.martynakr.employee_creator.employee.entities.Employee;
@@ -22,6 +25,10 @@ public class ContractService {
     public ContractService(ContractRepository contractRepository, EmployeeRepository employeeRepository) {
         this.contractRepository = contractRepository;
         this.employeeRepository = employeeRepository;
+    }
+
+    public Page<ContractSummaryDto> getAll(Pageable pageable) {
+        return ContractSummaryDto.from(this.contractRepository.findAll(pageable));
     }
 
     @Transactional

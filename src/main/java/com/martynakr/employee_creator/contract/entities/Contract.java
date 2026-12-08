@@ -19,6 +19,8 @@ import jakarta.persistence.Table;
 @Table(name = "contracts")
 public class Contract extends BaseEntity {
 
+    public static final int EXPIRING_SOON_DAYS = 30;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id", nullable = false)
     private Employee employee;
@@ -97,6 +99,14 @@ public class Contract extends BaseEntity {
 
     public void setSalary(BigDecimal salary) {
         this.salary = salary;
+    }
+
+    public boolean isExpiringSoon() {
+        if (endDate == null) {
+            return false;
+        }
+        LocalDate today = LocalDate.now();
+        return !endDate.isBefore(today) && !endDate.isAfter(today.plusDays(EXPIRING_SOON_DAYS));
     }
 
 }

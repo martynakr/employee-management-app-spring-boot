@@ -128,6 +128,7 @@ With the backend running:
 | `GET` | `/employees/{id}` | Get one employee with their contracts |
 | `POST` | `/employees` | Create an employee |
 | `POST` | `/employees/{id}/contracts` | Add a contract to an employee |
+| `GET` | `/contracts?page=0&size=10&sort=endDate,asc` | List all contracts (paginated) with their employee; newest start date first unless `sort` is given |
 
 ## Next steps
 
