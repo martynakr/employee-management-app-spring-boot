@@ -47,7 +47,7 @@ public abstract class BaseIntegrationTest {
         employee.setFirstName(firstName);
         employee.setLastName(lastName);
         employee.setPersonalEmail(personalEmail);
-        employee.setWorkEmail(firstName + "." + lastName + "@company.com");
+        employee.setWorkEmail((firstName + "." + lastName + "@company.com").toLowerCase());
         return employeeRepository.save(employee);
     }
 }

@@ -5,7 +5,7 @@
 
 A Spring Boot REST API for managing employees and their employment contracts, with a React frontend.
 
-- Create and list employees (each new employee gets a generated work email, e.g. `Ada.Lovelace@company.com`)
+- Create and list employees (each new employee gets a generated work email, e.g. `ada.lovelace@company.com`)
 - Add contracts to an employee (permanent or fixed-term, full-time or part-time)
 - Contracts for the same employee can't overlap
 

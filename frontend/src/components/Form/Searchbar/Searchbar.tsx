@@ -4,12 +4,14 @@ import { useForm, useWatch } from "react-hook-form";
 import { searchSchema, type SearchFormValues } from "./searchSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
+import { cn } from "../../../utils/tailwind-utils";
 
 interface SearchbarProps {
     onSearch: (search: string) => void;
     label?: string;
+    className?: string;
 }
-const Searchbar = ({ onSearch, label }: SearchbarProps) => {
+const Searchbar = ({ onSearch, label, className }: SearchbarProps) => {
     const methods = useForm<SearchFormValues>({
         resolver: zodResolver(searchSchema),
         defaultValues: {
@@ -31,10 +33,14 @@ const Searchbar = ({ onSearch, label }: SearchbarProps) => {
     }, [search, onSearch]);
 
     return (
-        <Form methods={methods} onSubmit={() => {}} className="w-96 max-w-full">
+        <Form
+            methods={methods}
+            onSubmit={() => {}}
+            className={cn("w-96 max-w-full", className)}
+        >
             <Input
                 label={label}
-                labelClassName="text-right"
+                labelClassName="md:text-right"
                 name={"search"}
                 register={methods.register}
                 placeholder="Search"

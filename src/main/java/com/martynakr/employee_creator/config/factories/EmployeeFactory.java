@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 import com.github.javafaker.Faker;
 import com.martynakr.employee_creator.employee.EmployeeRepository;
+import com.martynakr.employee_creator.employee.EmployeeService;
 import com.martynakr.employee_creator.employee.entities.Employee;
 
 @Component
@@ -13,9 +14,11 @@ public class EmployeeFactory {
 
     private Faker faker = new Faker();
     private final EmployeeRepository employeeRepository;
+    private final EmployeeService employeeService;
 
-    public EmployeeFactory(EmployeeRepository employeeRepository) {
+    public EmployeeFactory(EmployeeRepository employeeRepository, EmployeeService employeeService) {
         this.employeeRepository = employeeRepository;
+        this.employeeService = employeeService;
     }
 
     public boolean isTableEmpty() {
@@ -29,12 +32,15 @@ public class EmployeeFactory {
 
     public Employee create(EmployeeFactoryOptions options) {
         Employee employee = new Employee();
-        employee.setFirstName(options.firstName != null ? options.firstName : faker.name().firstName());
-        employee.setLastName(options.lastName != null ? options.lastName : faker.name().lastName());
+        String firstName = options.firstName != null ? options.firstName : faker.name().firstName();
+        String lastName = options.lastName != null ? options.lastName : faker.name().lastName();
+        employee.setFirstName(firstName);
+        employee.setLastName(lastName);
         employee.setPersonalEmail(
                 options.personalEmail != null ? options.personalEmail : uniquePersonalEmail());
 
-        employee.setWorkEmail(options.workEmail != null ? options.workEmail : uniqueWorkEmail());
+        employee.setWorkEmail(options.workEmail != null ? options.workEmail
+                : this.employeeService.createUniqueWorkEmail(firstName, lastName));
         this.employeeRepository.saveAndFlush(employee);
         return employee;
     }
@@ -44,14 +50,6 @@ public class EmployeeFactory {
         do {
             email = faker.internet().emailAddress();
         } while (this.employeeRepository.existsByPersonalEmail(email));
-        return email;
-    }
-
-    private String uniqueWorkEmail() {
-        String email;
-        do {
-            email = faker.internet().emailAddress();
-        } while (this.employeeRepository.existsByWorkEmail(email));
         return email;
     }
 

@@ -1,5 +1,7 @@
 package com.martynakr.employee_creator.employee;
 
+import java.text.Normalizer;
+import java.util.Locale;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -61,18 +63,26 @@ public class EmployeeService {
         return EmployeeSummaryDto.from(saved);
     }
 
-    private String createUniqueWorkEmail(String firstName, String lastName) {
+    public String createUniqueWorkEmail(String firstName, String lastName) {
 
         int i = 0;
         String email;
+        String first = toEmailPart(firstName);
+        String last = toEmailPart(lastName);
 
         do {
             String suffix = i == 0 ? "" : String.valueOf(i);
-            email = String.format("%s.%s%s@company.com", firstName, lastName, suffix);
+            email = String.format("%s.%s%s@company.com", first, last, suffix);
             i++;
         } while (this.employeeRepository.existsByWorkEmail(email));
         return email;
 
+    }
+
+    private String toEmailPart(String name) {
+        return Normalizer.normalize(name, Normalizer.Form.NFD)
+                .toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9]", "");
     }
 
 }

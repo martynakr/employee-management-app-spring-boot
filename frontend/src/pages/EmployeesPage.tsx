@@ -35,15 +35,12 @@ const EmployeesPage = () => {
 
     return (
         <div>
-            <div className="flex items-center justify-between">
+            <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <H1>Employees</H1>
 
-                <div className="flex items-center gap-4">
-                    <Searchbar
-                        onSearch={handleSearch}
-                        label="Search for employees"
-                    />
+                <div className="flex w-full items-end gap-3 md:w-auto">
                     <Sort
+                        className="h-10 shrink-0 px-4 py-0"
                         direction={sortDirection}
                         onDirectionChange={handleSortChange}
                         labels={{ asc: "A–Z", desc: "Z–A" }}
@@ -52,6 +49,11 @@ const EmployeesPage = () => {
                                 ? "Sorted by name A to Z, click to sort Z to A"
                                 : "Sorted by name Z to A, click to sort A to Z"
                         }
+                    />
+                    <Searchbar
+                        onSearch={handleSearch}
+                        label="Search for employees"
+                        className="my-0 min-w-0 flex-1 md:w-72 md:flex-none"
                     />
                 </div>
             </div>

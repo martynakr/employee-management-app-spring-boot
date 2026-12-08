@@ -16,7 +16,7 @@ const EmployeePage = () => {
     return (
         <div className="flex flex-col gap-6">
             <Link
-                to="/"
+                to="/employees"
                 className="inline-flex w-fit items-center gap-2 text-small font-medium text-primary hover:text-navy"
             >
                 <FontAwesomeIcon icon={faArrowLeft} className="text-xs" />

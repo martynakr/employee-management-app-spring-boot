@@ -8,9 +8,16 @@ interface SortProps {
     onDirectionChange: (direction: SortDirection) => void;
     labels: Record<SortDirection, string>;
     ariaLabel?: string;
+    className?: string;
 }
 
-const Sort = ({ direction, onDirectionChange, labels, ariaLabel }: SortProps) => {
+const Sort = ({
+    direction,
+    onDirectionChange,
+    labels,
+    ariaLabel,
+    className,
+}: SortProps) => {
     const handleClick = () => {
         onDirectionChange(direction === "asc" ? "desc" : "asc");
     };
@@ -21,6 +28,7 @@ const Sort = ({ direction, onDirectionChange, labels, ariaLabel }: SortProps) =>
             variant="secondary"
             onClick={handleClick}
             aria-label={ariaLabel}
+            className={className}
         >
             {labels[direction]}
             <FontAwesomeIcon

@@ -234,7 +234,7 @@ class EmployeeControllerTest extends BaseIntegrationTest {
                 .body("id", equalTo(employee.getId().intValue()))
                 .body("firstName", equalTo("Ada"))
                 .body("lastName", equalTo("Lovelace"))
-                .body("workEmail", equalTo("Ada.Lovelace@company.com"))
+                .body("workEmail", equalTo("ada.lovelace@company.com"))
                 .body("contracts", empty());
     }
 
@@ -266,7 +266,7 @@ class EmployeeControllerTest extends BaseIntegrationTest {
                 .body("firstName", equalTo("Grace"))
                 .body("lastName", equalTo("Hopper"))
                 .body("personalEmail", equalTo("grace@example.com"))
-                .body("workEmail", equalTo("Grace.Hopper@company.com"))
+                .body("workEmail", equalTo("grace.hopper@company.com"))
                 .extract()
                 .path("id");
 
@@ -287,7 +287,22 @@ class EmployeeControllerTest extends BaseIntegrationTest {
                 .post("/employees")
                 .then()
                 .statusCode(201)
-                .body("workEmail", equalTo("Grace.Hopper1@company.com"));
+                .body("workEmail", equalTo("grace.hopper1@company.com"));
+    }
+
+    @Test
+    void createEmployee_workEmailIsLowercaseWithoutSpecialCharacters() {
+        given()
+                .contentType(ContentType.JSON)
+                .body(Map.of(
+                        "firstName", "Seán",
+                        "lastName", "O'Brien-Smith",
+                        "personalEmail", "sean@example.com"))
+                .when()
+                .post("/employees")
+                .then()
+                .statusCode(201)
+                .body("workEmail", equalTo("sean.obriensmith@company.com"));
     }
 
     @Test
