@@ -42,7 +42,7 @@ public class EmployeeController {
     @GetMapping
     public ResponseEntity<PagedModel<EmployeeSummaryDto>> getAllEmployees(
             @RequestParam(required = false) String search,
-            @PageableDefault(size = 10) Pageable pageable) {
+            @PageableDefault(size = 10, sort = { "firstName", "lastName" }) Pageable pageable) {
         Page<EmployeeSummaryDto> employeePage = this.employeeService.getAll(search, pageable);
         return ResponseEntity.ok(new PagedModel<>(employeePage));
     }

@@ -38,10 +38,22 @@ const EmployeesPage = () => {
             <div className="flex items-center justify-between">
                 <H1>Employees</H1>
 
-                <Searchbar
-                    onSearch={handleSearch}
-                    label="Search for employees"
-                />
+                <div className="flex items-center gap-4">
+                    <Searchbar
+                        onSearch={handleSearch}
+                        label="Search for employees"
+                    />
+                    <Sort
+                        direction={sortDirection}
+                        onDirectionChange={handleSortChange}
+                        labels={{ asc: "A–Z", desc: "Z–A" }}
+                        ariaLabel={
+                            sortDirection === "asc"
+                                ? "Sorted by name A to Z, click to sort Z to A"
+                                : "Sorted by name Z to A, click to sort A to Z"
+                        }
+                    />
+                </div>
             </div>
 
             {isLoading && <Loader label="Loading employees..." />}

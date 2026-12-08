@@ -2,6 +2,7 @@ package com.martynakr.employee_creator.employee;
 
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasItem;
@@ -162,6 +163,63 @@ class EmployeeControllerTest extends BaseIntegrationTest {
                 .body("page.number", equalTo(1))
                 .body("page.totalElements", equalTo(3))
                 .body("page.totalPages", equalTo(2));
+    }
+
+    @Test
+    void getAllEmployees_sortsByNameAscendingByDefault() {
+        saveEmployee("Grace", "Hopper", "grace@example.com");
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+        saveEmployee("Ada", "Byron", "byron@example.com");
+
+        given()
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content.lastName", contains("Byron", "Lovelace", "Hopper"));
+    }
+
+    @Test
+    void getAllEmployees_sortsByNameDescending() {
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+        saveEmployee("Grace", "Hopper", "grace@example.com");
+        saveEmployee("Ada", "Byron", "byron@example.com");
+
+        given()
+                .queryParam("sort", "firstName,desc")
+                .queryParam("sort", "lastName,desc")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content.lastName", contains("Hopper", "Lovelace", "Byron"));
+    }
+
+    @Test
+    void getAllEmployees_sortsSearchResults() {
+        saveEmployee("Alan", "Turing", "alan@example.com");
+        saveEmployee("Ada", "Lovelace", "ada@example.com");
+        saveEmployee("Grace", "Hopper", "grace@example.com");
+
+        given()
+                .queryParam("search", "a")
+                .queryParam("sort", "firstName,desc")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(200)
+                .body("content.firstName", contains("Grace", "Alan", "Ada"));
+    }
+
+    @Test
+    void getAllEmployees_sortByUnknownProperty_returns400() {
+        given()
+                .queryParam("sort", "salary,asc")
+                .when()
+                .get("/employees")
+                .then()
+                .statusCode(400)
+                .body("message", equalTo("Cannot sort by unknown property: salary"));
     }
 
     @Test

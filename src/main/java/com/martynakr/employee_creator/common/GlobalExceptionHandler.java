@@ -8,6 +8,7 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -40,6 +41,14 @@ public class GlobalExceptionHandler {
         ApiExceptionResponse res = ApiExceptionResponse.of(HttpStatus.CONFLICT,
                 "Request conflicts with existing data", req.getRequestURI());
         return new ResponseEntity<>(res, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ResponseEntity<ApiExceptionResponse> handlePropertyReferenceException(
+            PropertyReferenceException ex, HttpServletRequest req) {
+        ApiExceptionResponse res = ApiExceptionResponse.of(HttpStatus.BAD_REQUEST,
+                "Cannot sort by unknown property: " + ex.getPropertyName(), req.getRequestURI());
+        return ResponseEntity.badRequest().body(res);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

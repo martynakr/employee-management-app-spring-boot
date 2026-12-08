@@ -109,7 +109,7 @@ With the backend running:
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/employees?search=ada&page=0&size=10` | List employees (paginated), optionally searching by first or last name |
+| `GET` | `/employees?search=ada&page=0&size=10&sort=firstName,desc` | List employees (paginated), optionally searching by first or last name; sorted by first then last name ascending unless `sort` is given |
 | `GET` | `/employees/{id}` | Get one employee with their contracts |
 | `POST` | `/employees` | Create an employee |
 | `POST` | `/employees/{id}/contracts` | Add a contract to an employee |
