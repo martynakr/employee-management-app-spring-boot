@@ -3,7 +3,7 @@ package com.martynakr.employee_creator.config.factories;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-import com.github.javafaker.Faker;
+import net.datafaker.Faker;
 import com.martynakr.employee_creator.employee.EmployeeRepository;
 import com.martynakr.employee_creator.employee.EmployeeService;
 import com.martynakr.employee_creator.employee.entities.Employee;
@@ -41,7 +41,7 @@ public class EmployeeFactory {
 
         employee.setWorkEmail(options.workEmail != null ? options.workEmail
                 : this.employeeService.createUniqueWorkEmail(firstName, lastName));
-        this.employeeRepository.saveAndFlush(employee);
+        this.employeeRepository.save(employee);
         return employee;
     }
 

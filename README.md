@@ -54,16 +54,22 @@ One employee can have many contracts, and each contract belongs to one employee.
 
 ### Backend
 
-1. Create a `.env` file in the project root:
+1. Copy the example env file in the project root:
+
+   ```
+   cp .env.example .env
+   ```
 
    ```
    DB_HOST=localhost
    DB_PORT=3306
    DB_NAME=employee_creator
    DB_USER=root
+   DB_PASSWORD=
+   spring.profiles.active=dev
    ```
 
-   The database is created automatically if it doesn't exist.
+   The database is created automatically if it doesn't exist. `.env` is gitignored, so keep local settings there.
 
 2. Start the API:
 
@@ -71,7 +77,16 @@ One employee can have many contracts, and each contract belongs to one employee.
    ./mvnw spring-boot:run
    ```
 
-   It runs on http://localhost:8080. The `dev` profile is active by default and seeds 20 fake employees into an empty database.
+   It runs on http://localhost:8080. The `dev` profile (set in `.env`) seeds 80 fake employees into an empty database.
+
+### Production build
+
+```
+./mvnw clean package
+java -jar target/employee_creator-0.0.1-SNAPSHOT.jar
+```
+
+Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` as real environment variables on the server instead of using a `.env` file. Without the `dev` profile nothing is seeded.
 
 ### Frontend
 
@@ -118,7 +133,7 @@ With the backend running:
 
 ### Dashboard
 
-A dashboard page with an overview of the workforce:
+The dashboard page (`/`) is a placeholder. It should give an overview of the workforce:
 
 - Contracts expiring soon (e.g. in the next 30 days), so they can be renewed in time
 - Headcount, with a split of permanent vs contract and full-time vs part-time
@@ -143,7 +158,8 @@ When a contract is created:
 
 ### Other improvements
 
+- Fill in the contracts page (`/contracts`, currently a placeholder) with all contracts, filters (type, basis, active/ended) and sorting by end date
+- Seed contracts in the `dev` profile, including some that expire soon, so the dashboard and contracts page have data
 - Search employees by email, and by full name (e.g. "Ada Lovelace")
-- A contracts page listing all contracts, with filters (type, basis, active/ended)
 - Edit and end contracts, and update or archive employees
-- Deploy the app and run the tests in CI (e.g. GitHub Actions)
+- Deploy the app
