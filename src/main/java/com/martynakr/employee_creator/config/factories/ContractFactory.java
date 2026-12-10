@@ -12,6 +12,8 @@ import com.martynakr.employee_creator.contract.ContractRepository;
 import com.martynakr.employee_creator.contract.entities.Contract;
 import com.martynakr.employee_creator.contract.entities.ContractType;
 import com.martynakr.employee_creator.contract.entities.EmploymentBasis;
+import com.martynakr.employee_creator.department.DepartmentRepository;
+import com.martynakr.employee_creator.department.entities.Department;
 import com.martynakr.employee_creator.employee.entities.Employee;
 
 import net.datafaker.Faker;
@@ -22,11 +24,17 @@ public class ContractFactory {
 
     private static final int FULL_TIME_HOURS = 38;
 
+    private static final List<String> ROLE_LEVELS = List.of("Associate", "Specialist", "Senior Specialist",
+            "Team Lead", "Manager");
+
     private final Faker faker = new Faker();
     private final ContractRepository contractRepository;
+    private final DepartmentRepository departmentRepository;
+    private List<Department> departments;
 
-    public ContractFactory(ContractRepository contractRepository) {
+    public ContractFactory(ContractRepository contractRepository, DepartmentRepository departmentRepository) {
         this.contractRepository = contractRepository;
+        this.departmentRepository = departmentRepository;
     }
 
     public boolean isTableEmpty() {
@@ -42,9 +50,12 @@ public class ContractFactory {
         int hours = options.hoursPerWeek != null ? options.hoursPerWeek : randomHours(basis);
         LocalDate startDate = options.startDate != null ? options.startDate
                 : LocalDate.now().minusDays(between(30, 1500));
+        Department department = options.department != null ? options.department : randomDepartment();
 
         Contract contract = new Contract();
         contract.setEmployee(employee);
+        contract.setDepartment(department);
+        contract.setRole(options.role != null ? options.role : randomRole(department));
         contract.setStartDate(startDate);
         contract.setEndDate(options.endDate);
         contract.setContractType(options.contractType != null ? options.contractType
@@ -105,6 +116,20 @@ public class ContractFactory {
         }
 
         return contracts;
+    }
+
+    private Department randomDepartment() {
+        if (this.departments == null) {
+            this.departments = this.departmentRepository.findAll();
+        }
+        if (this.departments.isEmpty()) {
+            throw new IllegalStateException("No departments found, cannot seed contracts");
+        }
+        return this.departments.get(between(0, this.departments.size()));
+    }
+
+    private String randomRole(Department department) {
+        return department.getName() + " " + ROLE_LEVELS.get(between(0, ROLE_LEVELS.size()));
     }
 
     private EmploymentBasis randomBasis() {

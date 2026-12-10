@@ -33,6 +33,8 @@ class EmployeeContractsTest extends BaseIntegrationTest {
 
     private Map<String, Object> contract(String startDate, String endDate) {
         Map<String, Object> body = new HashMap<>();
+        body.put("departmentId", defaultDepartment().getId());
+        body.put("role", "Software Engineer");
         body.put("startDate", startDate);
         body.put("endDate", endDate);
         body.put("contractType", "PERMANENT");
@@ -56,6 +58,8 @@ class EmployeeContractsTest extends BaseIntegrationTest {
         postContract(employee.getId(), contract("2027-01-01", "2027-12-31"))
                 .statusCode(201)
                 .body("id", notNullValue())
+                .body("department.id", equalTo(defaultDepartment().getId().intValue()))
+                .body("role", equalTo("Software Engineer"))
                 .body("startDate", equalTo("2027-01-01"))
                 .body("endDate", equalTo("2027-12-31"))
                 .body("contractType", equalTo("PERMANENT"))

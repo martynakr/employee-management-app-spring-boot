@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import com.martynakr.employee_creator.common.BaseEntity;
+import com.martynakr.employee_creator.department.entities.Department;
 import com.martynakr.employee_creator.employee.entities.Employee;
 
 import jakarta.persistence.Column;
@@ -24,6 +25,13 @@ public class Contract extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id", nullable = false)
     private Employee employee;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id", nullable = false)
+    private Department department;
+
+    @Column(nullable = false)
+    private String role;
 
     @Column(nullable = false)
     private LocalDate startDate;
@@ -51,6 +59,22 @@ public class Contract extends BaseEntity {
 
     public void setEmployee(Employee employee) {
         this.employee = employee;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 
     public LocalDate getStartDate() {

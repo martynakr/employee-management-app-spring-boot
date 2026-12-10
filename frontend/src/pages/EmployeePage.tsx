@@ -13,6 +13,8 @@ const EmployeePage = () => {
 
     const { data: employee, isLoading, error } = useEmployee(employeeId);
 
+    console.log(employee, "employee");
+
     return (
         <div className="flex flex-col gap-6">
             <Link

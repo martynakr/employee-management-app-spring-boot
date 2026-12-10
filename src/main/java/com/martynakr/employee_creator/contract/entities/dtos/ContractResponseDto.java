@@ -6,8 +6,11 @@ import java.time.LocalDate;
 import com.martynakr.employee_creator.contract.entities.Contract;
 import com.martynakr.employee_creator.contract.entities.ContractType;
 import com.martynakr.employee_creator.contract.entities.EmploymentBasis;
+import com.martynakr.employee_creator.department.dtos.DepartmentDto;
 
 public record ContractResponseDto(Long id,
+        DepartmentDto department,
+        String role,
         LocalDate startDate,
         LocalDate endDate,
         ContractType contractType,
@@ -17,7 +20,8 @@ public record ContractResponseDto(Long id,
         boolean expiringSoon) {
 
     public static ContractResponseDto from(Contract contract) {
-        return new ContractResponseDto(contract.getId(), contract.getStartDate(), contract.getEndDate(),
+        return new ContractResponseDto(contract.getId(), DepartmentDto.from(contract.getDepartment()),
+                contract.getRole(), contract.getStartDate(), contract.getEndDate(),
                 contract.getContractType(), contract.getEmploymentBasis(), contract.getHoursPerWeek(),
                 contract.getSalary(), contract.isExpiringSoon());
     }

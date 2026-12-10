@@ -13,7 +13,7 @@ import com.martynakr.employee_creator.contract.entities.Contract;
 public interface ContractRepository extends JpaRepository<Contract, Long> {
 
     @Override
-    @EntityGraph(attributePaths = "employee")
+    @EntityGraph(attributePaths = { "employee", "department" })
     Page<Contract> findAll(Pageable pageable);
 
     @Query("""

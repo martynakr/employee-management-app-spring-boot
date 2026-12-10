@@ -15,6 +15,8 @@ import com.martynakr.employee_creator.contract.ContractRepository;
 import com.martynakr.employee_creator.contract.entities.Contract;
 import com.martynakr.employee_creator.contract.entities.ContractType;
 import com.martynakr.employee_creator.contract.entities.EmploymentBasis;
+import com.martynakr.employee_creator.department.DepartmentRepository;
+import com.martynakr.employee_creator.department.entities.Department;
 import com.martynakr.employee_creator.employee.EmployeeRepository;
 import com.martynakr.employee_creator.employee.entities.Employee;
 
@@ -40,6 +42,9 @@ public abstract class BaseIntegrationTest {
     @Autowired
     protected ContractRepository contractRepository;
 
+    @Autowired
+    protected DepartmentRepository departmentRepository;
+
     @BeforeEach
     void setUpRestAssuredAndCleanDatabase() {
         RestAssured.port = port;
@@ -60,6 +65,8 @@ public abstract class BaseIntegrationTest {
     protected Contract saveContract(Employee employee, LocalDate startDate, LocalDate endDate) {
         Contract contract = new Contract();
         contract.setEmployee(employee);
+        contract.setDepartment(defaultDepartment());
+        contract.setRole("Software Engineer");
         contract.setStartDate(startDate);
         contract.setEndDate(endDate);
         contract.setContractType(endDate == null ? ContractType.PERMANENT : ContractType.CONTRACT);
@@ -67,5 +74,9 @@ public abstract class BaseIntegrationTest {
         contract.setHoursPerWeek(38);
         contract.setSalary(new BigDecimal("85000.00"));
         return contractRepository.save(contract);
+    }
+
+    protected Department defaultDepartment() {
+        return departmentRepository.findAll().getFirst();
     }
 }

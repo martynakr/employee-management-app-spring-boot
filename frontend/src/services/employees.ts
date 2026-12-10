@@ -1,18 +1,6 @@
 import { apiRequest, type Page, type SortDirection } from "./api";
+import type { Contract } from "./contracts";
 
-export type ContractType = "PERMANENT" | "CONTRACT";
-export type EmploymentBasis = "FULL_TIME" | "PART_TIME";
-
-export interface Contract {
-    id: number;
-    startDate: string;
-    endDate: string | null;
-    contractType: ContractType;
-    employmentBasis: EmploymentBasis;
-    hoursPerWeek: number;
-    salary: number;
-    expiringSoon: boolean;
-}
 
 export interface Employee {
     id: number;

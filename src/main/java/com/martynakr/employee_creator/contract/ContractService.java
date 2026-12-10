@@ -13,6 +13,8 @@ import com.martynakr.employee_creator.contract.entities.EmploymentBasis;
 import com.martynakr.employee_creator.contract.entities.dtos.ContractResponseDto;
 import com.martynakr.employee_creator.contract.entities.dtos.ContractSummaryDto;
 import com.martynakr.employee_creator.contract.entities.dtos.CreateContractDto;
+import com.martynakr.employee_creator.department.DepartmentRepository;
+import com.martynakr.employee_creator.department.entities.Department;
 import com.martynakr.employee_creator.employee.EmployeeRepository;
 import com.martynakr.employee_creator.employee.entities.Employee;
 
@@ -21,10 +23,13 @@ public class ContractService {
 
     private final ContractRepository contractRepository;
     private final EmployeeRepository employeeRepository;
+    private final DepartmentRepository departmentRepository;
 
-    public ContractService(ContractRepository contractRepository, EmployeeRepository employeeRepository) {
+    public ContractService(ContractRepository contractRepository, EmployeeRepository employeeRepository,
+            DepartmentRepository departmentRepository) {
         this.contractRepository = contractRepository;
         this.employeeRepository = employeeRepository;
+        this.departmentRepository = departmentRepository;
     }
 
     public Page<ContractSummaryDto> getAll(Pageable pageable) {
@@ -36,6 +41,10 @@ public class ContractService {
         Employee employee = this.employeeRepository.findById(employeeId)
                 .orElseThrow(() -> new NotFoundException("Employee with id: " + employeeId + " not found"));
 
+        Department department = this.departmentRepository.findById(data.getDepartmentId())
+                .orElseThrow(() -> new NotFoundException(
+                        "Department with id: " + data.getDepartmentId() + " not found"));
+
         if (this.contractRepository.hasOverlappingContract(employeeId, data.getStartDate(), data.getEndDate())) {
             throw new ConflictException("Employee with id: " + employeeId
                     + " already has a contract overlapping these dates");
@@ -43,6 +52,8 @@ public class ContractService {
 
         Contract contract = new Contract();
         contract.setEmployee(employee);
+        contract.setDepartment(department);
+        contract.setRole(data.getRole().trim());
         contract.setStartDate(data.getStartDate());
         contract.setEndDate(data.getEndDate());
         contract.setContractType(ContractType.valueOf(data.getContractType()));
