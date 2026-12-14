@@ -10,6 +10,7 @@ import static org.hamcrest.Matchers.hasKey;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.notNullValue;
 
+import java.time.LocalDate;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
@@ -236,6 +237,21 @@ class EmployeeControllerTest extends BaseIntegrationTest {
                 .body("lastName", equalTo("Lovelace"))
                 .body("workEmail", equalTo("ada.lovelace@company.com"))
                 .body("contracts", empty());
+    }
+
+    @Test
+    void getEmployee_returnsContractsFromNewestToOldest() {
+        Employee employee = saveEmployee("Ada", "Lovelace", "ada@example.com");
+        saveContract(employee, LocalDate.of(2023, 1, 1), LocalDate.of(2023, 12, 31));
+        saveContract(employee, LocalDate.of(2025, 1, 1), null);
+        saveContract(employee, LocalDate.of(2024, 1, 1), LocalDate.of(2024, 12, 31));
+
+        given()
+                .when()
+                .get("/employees/{id}", employee.getId())
+                .then()
+                .statusCode(200)
+                .body("contracts.startDate", contains("2025-01-01", "2024-01-01", "2023-01-01"));
     }
 
     @Test

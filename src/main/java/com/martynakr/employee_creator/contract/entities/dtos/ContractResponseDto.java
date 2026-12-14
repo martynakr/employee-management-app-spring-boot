@@ -17,12 +17,13 @@ public record ContractResponseDto(Long id,
         EmploymentBasis employmentBasis,
         Integer hoursPerWeek,
         BigDecimal salary,
+        boolean active,
         boolean expiringSoon) {
 
     public static ContractResponseDto from(Contract contract) {
         return new ContractResponseDto(contract.getId(), DepartmentDto.from(contract.getDepartment()),
                 contract.getRole(), contract.getStartDate(), contract.getEndDate(),
                 contract.getContractType(), contract.getEmploymentBasis(), contract.getHoursPerWeek(),
-                contract.getSalary(), contract.isExpiringSoon());
+                contract.getSalary(), contract.isActive(), contract.isExpiringSoon());
     }
 }

@@ -21,8 +21,10 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     @Query("""
             SELECT e
             FROM Employee e
-            LEFT JOIN FETCH e.contracts
+            LEFT JOIN FETCH e.contracts c
+            LEFT JOIN FETCH c.department
             WHERE e.id=:id
+            ORDER BY c.startDate DESC
             """)
     Optional<Employee> findByIdWithContracts(Long id);
 

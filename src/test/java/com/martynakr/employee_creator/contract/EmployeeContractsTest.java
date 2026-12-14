@@ -113,6 +113,23 @@ class EmployeeContractsTest extends BaseIntegrationTest {
     }
 
     @Test
+    void contract_active_isTrueOnlyWhenTodayIsWithinContractDates() {
+        LocalDate today = LocalDate.now();
+
+        postContract(employee.getId(), contract(today.minusDays(400).toString(), today.minusDays(1).toString()))
+                .statusCode(201)
+                .body("active", equalTo(false));
+
+        postContract(employee.getId(), contract(today.toString(), today.plusDays(30).toString()))
+                .statusCode(201)
+                .body("active", equalTo(true));
+
+        postContract(employee.getId(), contract(today.plusDays(31).toString(), null))
+                .statusCode(201)
+                .body("active", equalTo(false));
+    }
+
+    @Test
     void createContract_forMissingEmployee_returns404() {
         postContract(999999, contract("2027-01-01", null))
                 .statusCode(404)

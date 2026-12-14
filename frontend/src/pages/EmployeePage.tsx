@@ -1,12 +1,14 @@
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faPlus } from "@fortawesome/free-solid-svg-icons";
+import ButtonLink from "../components/Button/ButtonLink";
 import { useEmployee } from "../hooks/useEmployees";
 import H1 from "../components/typography/H1/H1";
 import Loader from "../components/Loader/Loader";
 import Card from "../components/Card/Card";
 import Avatar from "../components/Avatar/Avatar";
 import Label from "../components/typography/Label/Label";
+import ContractCard from "../components/ContractCard/ContractCard";
 
 const EmployeePage = () => {
     const { employeeId = "" } = useParams();
@@ -17,13 +19,17 @@ const EmployeePage = () => {
 
     return (
         <div className="flex flex-col gap-6">
-            <Link
-                to="/employees"
-                className="inline-flex w-fit items-center gap-2 text-small font-medium text-primary hover:text-navy"
-            >
-                <FontAwesomeIcon icon={faArrowLeft} className="text-xs" />
-                Back to employees
-            </Link>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <ButtonLink to="/employees" variant="tertiary" className="-ml-3">
+                    <FontAwesomeIcon icon={faArrowLeft} className="text-xs" />
+                    Back to employees
+                </ButtonLink>
+
+                <ButtonLink to={`/employees/${employeeId}/contracts/new`}>
+                    <FontAwesomeIcon icon={faPlus} className="text-xs" />
+                    Add contract
+                </ButtonLink>
+            </div>
 
             {isLoading && <Loader label="Loading employee..." />}
 
@@ -88,6 +94,28 @@ const EmployeePage = () => {
                         </div>
                     </dl>
                 </Card>
+            )}
+
+            {employee && (
+                <section className="flex flex-col gap-4">
+                    <h2 className="text-2xl text-text-main">Contracts</h2>
+
+                    {employee.contracts.length === 0 ? (
+                        <Card>
+                            <p className="text-center text-text-muted">
+                                This employee has no contracts yet.
+                            </p>
+                        </Card>
+                    ) : (
+                        <ul className="flex flex-col gap-4">
+                            {employee.contracts.map((contract) => (
+                                <li key={contract.id}>
+                                    <ContractCard contract={contract} />
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
             )}
         </div>
     );

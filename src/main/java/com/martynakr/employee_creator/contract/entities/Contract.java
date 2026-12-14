@@ -125,6 +125,11 @@ public class Contract extends BaseEntity {
         this.salary = salary;
     }
 
+    public boolean isActive() {
+        LocalDate today = LocalDate.now();
+        return !startDate.isAfter(today) && (endDate == null || !endDate.isBefore(today));
+    }
+
     public boolean isExpiringSoon() {
         if (endDate == null) {
             return false;

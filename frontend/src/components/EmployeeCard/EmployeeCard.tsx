@@ -1,8 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faBriefcase } from "@fortawesome/free-solid-svg-icons";
-import { useNavigate } from "react-router";
 import type { Employee } from "../../services/employees";
-import Button from "../Button/Button";
+import ButtonLink from "../Button/ButtonLink";
 import Card from "../Card/Card";
 import Avatar from "../Avatar/Avatar";
 import Label from "../typography/Label/Label";
@@ -12,7 +11,6 @@ interface EmployeeCardProps {
 }
 
 const EmployeeCard = ({ employee }: EmployeeCardProps) => {
-    const navigate = useNavigate();
     const fullName = `${employee.firstName} ${employee.lastName}`;
 
     return (
@@ -48,18 +46,17 @@ const EmployeeCard = ({ employee }: EmployeeCardProps) => {
             </div>
 
             <div className="flex sm:justify-end">
-                <Button
-                    type="button"
+                <ButtonLink
+                    to={`/employees/${employee.id}`}
                     variant="tertiary"
                     aria-label={`View details for ${fullName}`}
-                    onClick={() => navigate(`/employees/${employee.id}`)}
                 >
                     View details
                     <FontAwesomeIcon
                         icon={faArrowRight}
                         className="text-xs transition-transform group-hover:translate-x-0.5"
                     />
-                </Button>
+                </ButtonLink>
             </div>
         </Card>
     );

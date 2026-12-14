@@ -20,6 +20,7 @@ public record ContractSummaryDto(Long id,
         EmploymentBasis employmentBasis,
         Integer hoursPerWeek,
         BigDecimal salary,
+        boolean active,
         boolean expiringSoon,
         EmployeeSummaryDto employee) {
 
@@ -27,7 +28,7 @@ public record ContractSummaryDto(Long id,
         return new ContractSummaryDto(contract.getId(), DepartmentDto.from(contract.getDepartment()),
                 contract.getRole(), contract.getStartDate(), contract.getEndDate(),
                 contract.getContractType(), contract.getEmploymentBasis(), contract.getHoursPerWeek(),
-                contract.getSalary(), contract.isExpiringSoon(), EmployeeSummaryDto.from(contract.getEmployee()));
+                contract.getSalary(), contract.isActive(), contract.isExpiringSoon(), EmployeeSummaryDto.from(contract.getEmployee()));
     }
 
     public static Page<ContractSummaryDto> from(Page<Contract> contracts) {

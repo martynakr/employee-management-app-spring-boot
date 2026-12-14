@@ -18,6 +18,7 @@ export interface Contract {
     employmentBasis: EmploymentBasis;
     hoursPerWeek: number;
     salary: number;
+    active: boolean;
     expiringSoon: boolean;
 }
 
