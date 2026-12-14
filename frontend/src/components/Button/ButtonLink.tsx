@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 import { Link, type LinkProps } from "react-router";
-import { buttonClasses, type ButtonProps } from "./Button";
+import { buttonClasses, type ButtonStyleProps } from "./button-styles";
 
-interface ButtonLinkProps extends LinkProps {
+interface ButtonLinkProps extends LinkProps, ButtonStyleProps {
     children: ReactNode;
-    variant?: ButtonProps["variant"];
     className?: string;
 }
 

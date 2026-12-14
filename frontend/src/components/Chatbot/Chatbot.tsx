@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment } from "@fortawesome/free-solid-svg-icons";
 
@@ -47,9 +47,9 @@ const Chatbot = () => {
         },
     });
 
-    const { register, reset, watch } = methods;
+    const { register, reset, control } = methods;
 
-    const input = watch("question");
+    const input = useWatch({ control, name: "question" });
 
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
