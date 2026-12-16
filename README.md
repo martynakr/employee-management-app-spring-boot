@@ -10,6 +10,8 @@ A Spring Boot REST API for managing employees and their employment contracts, wi
 - Contracts for the same employee can't overlap
 - Each contract reports whether it's **active** (today is between its start and end date) and **expiring soon** (ends within 30 days)
 - The employee details page lists the employee's contracts from newest to oldest, with Active and Expiring soon badges
+- The contracts page lists all contracts (paginated, newest first) with the employee they belong to
+- Each contract has a details page (`/contracts/{id}`) with its salary, hours, type and basis, reachable from the employee page and the contracts page
 - Departments (Finance, Engineering, Sales, …) are reference data created by a migration
 
 **Tech:** Java 25, Spring Boot 4, Spring Data JPA, MySQL, Flyway, springdoc (Swagger) · React, TypeScript, Vite, Tailwind, React Query
@@ -150,6 +152,7 @@ With the backend running:
 | `POST` | `/employees` | Create an employee |
 | `POST` | `/employees/{id}/contracts` | Add a contract to an employee (requires `departmentId` and `role`; 404 if the department doesn't exist, 409 if it overlaps another contract) |
 | `GET` | `/contracts?page=0&size=10&sort=endDate,asc` | List all contracts (paginated) with their employee; newest start date first unless `sort` is given |
+| `GET` | `/contracts/{id}` | Get one contract with its employee and department |
 
 Contracts in responses include their `department` (`{ id, name }`), `role`, and the calculated `active` and `expiringSoon` flags. In `GET /employees/{id}`, contracts are ordered newest start date first.
 
@@ -189,7 +192,7 @@ When a contract is created:
 
 ### Other improvements
 
-- Fill in the contracts page (`/contracts`, currently a placeholder) using `ContractCard`, with filters (department, type, basis, active/ended) and sorting by end date
+- Add filters (department, type, basis, active/ended) and sorting by end date to the contracts page (`/contracts`)
 - Show each employee's current role and department on the employee list
 - Edit and end contracts, and update or archive employees
 - Deploy the app

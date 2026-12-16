@@ -36,6 +36,12 @@ public class ContractService {
         return ContractSummaryDto.from(this.contractRepository.findAll(pageable));
     }
 
+    public ContractSummaryDto getById(Long id) {
+        return this.contractRepository.findWithEmployeeAndDepartmentById(id)
+                .map(ContractSummaryDto::from)
+                .orElseThrow(() -> new NotFoundException("Contract with id: " + id + " not found"));
+    }
+
     @Transactional
     public ContractResponseDto create(Long employeeId, CreateContractDto data) {
         Employee employee = this.employeeRepository.findById(employeeId)

@@ -11,9 +11,42 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 
 import com.martynakr.employee_creator.BaseIntegrationTest;
+import com.martynakr.employee_creator.contract.entities.Contract;
 import com.martynakr.employee_creator.employee.entities.Employee;
 
 class ContractControllerTest extends BaseIntegrationTest {
+
+    @Test
+    void getContract_returnsContractWithEmployeeAndSalary() {
+        Employee ada = saveEmployee("Ada", "Lovelace", "ada@example.com");
+        Contract contract = saveContract(ada, LocalDate.of(2025, 1, 1), null);
+
+        given()
+                .when()
+                .get("/contracts/{id}", contract.getId())
+                .then()
+                .statusCode(200)
+                .body("id", equalTo(contract.getId().intValue()))
+                .body("role", equalTo("Software Engineer"))
+                .body("department.name", equalTo(defaultDepartment().getName()))
+                .body("startDate", equalTo("2025-01-01"))
+                .body("contractType", equalTo("PERMANENT"))
+                .body("employmentBasis", equalTo("FULL_TIME"))
+                .body("hoursPerWeek", equalTo(38))
+                .body("salary", equalTo(85000.00f))
+                .body("employee.id", equalTo(ada.getId().intValue()))
+                .body("employee.firstName", equalTo("Ada"));
+    }
+
+    @Test
+    void getContract_whenMissing_returns404() {
+        given()
+                .when()
+                .get("/contracts/{id}", 999999)
+                .then()
+                .statusCode(404)
+                .body("message", equalTo("Contract with id: 999999 not found"));
+    }
 
     @Test
     void getAllContracts_returnsPageWithEmployee() {

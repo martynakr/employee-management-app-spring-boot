@@ -6,6 +6,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -28,6 +29,11 @@ public class ContractController {
     public ResponseEntity<PagedModel<ContractSummaryDto>> getAllContracts(
             @PageableDefault(size = 10, sort = { "startDate", "id" }, direction = Sort.Direction.DESC) Pageable pageable) {
         return ResponseEntity.ok(new PagedModel<>(this.contractService.getAll(pageable)));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ContractSummaryDto> getContract(@PathVariable Long id) {
+        return ResponseEntity.ok(this.contractService.getById(id));
     }
 
 }
