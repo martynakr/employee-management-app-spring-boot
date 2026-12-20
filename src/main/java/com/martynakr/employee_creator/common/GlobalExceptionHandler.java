@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import com.martynakr.employee_creator.common.dtos.ApiExceptionResponse;
 import com.martynakr.employee_creator.common.exceptions.ConflictException;
 import com.martynakr.employee_creator.common.exceptions.NotFoundException;
+import com.martynakr.employee_creator.common.exceptions.ServiceValidationException;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -27,6 +28,14 @@ public class GlobalExceptionHandler {
 
         ApiExceptionResponse res = ApiExceptionResponse.of(HttpStatus.NOT_FOUND, ex.getMessage(), req.getRequestURI());
         return new ResponseEntity<>(res, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(ServiceValidationException.class)
+    public ResponseEntity<ApiExceptionResponse> handleServiceValidationException(ServiceValidationException ex,
+            HttpServletRequest req) {
+        ApiExceptionResponse res = ApiExceptionResponse.of(HttpStatus.BAD_REQUEST, ex.getMessage(),
+                req.getRequestURI());
+        return ResponseEntity.badRequest().body(res);
     }
 
     @ExceptionHandler(ConflictException.class)

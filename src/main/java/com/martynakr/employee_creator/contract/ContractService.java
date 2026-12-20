@@ -1,5 +1,7 @@
 package com.martynakr.employee_creator.contract;
 
+import java.time.LocalDate;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -7,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.martynakr.employee_creator.common.exceptions.ConflictException;
 import com.martynakr.employee_creator.common.exceptions.NotFoundException;
+import com.martynakr.employee_creator.common.exceptions.ServiceValidationException;
 import com.martynakr.employee_creator.contract.entities.Contract;
 import com.martynakr.employee_creator.contract.entities.ContractType;
 import com.martynakr.employee_creator.contract.entities.EmploymentBasis;
@@ -44,6 +47,9 @@ public class ContractService {
 
     @Transactional
     public ContractResponseDto create(Long employeeId, CreateContractDto data) {
+        ContractType contractType = ContractType.valueOf(data.getContractType());
+        validateEndDate(contractType, data.getEndDate());
+
         Employee employee = this.employeeRepository.findById(employeeId)
                 .orElseThrow(() -> new NotFoundException("Employee with id: " + employeeId + " not found"));
 
@@ -62,11 +68,21 @@ public class ContractService {
         contract.setRole(data.getRole().trim());
         contract.setStartDate(data.getStartDate());
         contract.setEndDate(data.getEndDate());
-        contract.setContractType(ContractType.valueOf(data.getContractType()));
+        contract.setContractType(contractType);
         contract.setEmploymentBasis(EmploymentBasis.valueOf(data.getEmploymentBasis()));
         contract.setHoursPerWeek(data.getHoursPerWeek());
         contract.setSalary(data.getSalary());
 
         return ContractResponseDto.from(this.contractRepository.save(contract));
+    }
+
+    private void validateEndDate(ContractType contractType, LocalDate endDate) {
+        if (contractType == ContractType.PERMANENT && endDate != null) {
+            throw new ServiceValidationException("Permanent contracts can't have an end date");
+        }
+
+        if (contractType == ContractType.CONTRACT && endDate == null) {
+            throw new ServiceValidationException("Fixed-term contracts must have an end date");
+        }
     }
 }

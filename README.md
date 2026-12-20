@@ -7,6 +7,7 @@ A Spring Boot REST API for managing employees and their employment contracts, wi
 
 - Create, list and search employees (each new employee gets a generated work email, e.g. `ada.lovelace@company.com`)
 - Add contracts to an employee: department, role, dates, permanent or fixed-term, full-time or part-time
+- Fixed-term contracts must have an end date, and permanent contracts can't have one
 - Contracts for the same employee can't overlap
 - Each contract reports whether it's **active** (today is between its start and end date) and **expiring soon** (ends within 30 days)
 - The employee details page lists the employee's contracts from newest to oldest, with Active and Expiring soon badges
@@ -153,6 +154,7 @@ With the backend running:
 | `POST` | `/employees/{id}/contracts` | Add a contract to an employee (requires `departmentId` and `role`; 404 if the department doesn't exist, 409 if it overlaps another contract) |
 | `GET` | `/contracts?page=0&size=10&sort=endDate,asc` | List all contracts (paginated) with their employee; newest start date first unless `sort` is given |
 | `GET` | `/contracts/{id}` | Get one contract with its employee and department |
+| `GET` | `/departments` | List all departments, sorted by name |
 
 Contracts in responses include their `department` (`{ id, name }`), `role`, and the calculated `active` and `expiringSoon` flags. In `GET /employees/{id}`, contracts are ordered newest start date first.
 
@@ -160,10 +162,10 @@ Contracts in responses include their `department` (`{ id, name }`), `role`, and 
 
 ### Add contract form
 
-The employee details page has an "Add contract" button, but its page (`/employees/{id}/contracts/new`) doesn't exist yet. It needs:
+The employee details page has an "Add contract" button, but its page (`/employees/{id}/contracts/new`) doesn't exist yet. It needs a form (React Hook Form + Zod) that:
 
-- A `GET /departments` endpoint for the department dropdown
-- A form (React Hook Form + Zod) that posts to `POST /employees/{id}/contracts` and shows overlap (409) and validation (400) errors
+- Fills the department dropdown from `GET /departments`
+- Posts to `POST /employees/{id}/contracts` and shows overlap (409) and validation (400) errors
 
 ### Dashboard
 

@@ -37,7 +37,7 @@ class EmployeeContractsTest extends BaseIntegrationTest {
         body.put("role", "Software Engineer");
         body.put("startDate", startDate);
         body.put("endDate", endDate);
-        body.put("contractType", "PERMANENT");
+        body.put("contractType", endDate == null ? "PERMANENT" : "CONTRACT");
         body.put("employmentBasis", "FULL_TIME");
         body.put("hoursPerWeek", 38);
         body.put("salary", 85000);
@@ -62,7 +62,7 @@ class EmployeeContractsTest extends BaseIntegrationTest {
                 .body("role", equalTo("Software Engineer"))
                 .body("startDate", equalTo("2027-01-01"))
                 .body("endDate", equalTo("2027-12-31"))
-                .body("contractType", equalTo("PERMANENT"))
+                .body("contractType", equalTo("CONTRACT"))
                 .body("employmentBasis", equalTo("FULL_TIME"))
                 .body("hoursPerWeek", equalTo(38))
                 .body("salary", equalTo(85000));
@@ -189,6 +189,30 @@ class EmployeeContractsTest extends BaseIntegrationTest {
         postContract(employee.getId(), contract("2027-12-31", "2027-01-01"))
                 .statusCode(400)
                 .body("details", hasKey("startDate"));
+    }
+
+    @Test
+    void createContract_permanentWithEndDate_returns400() {
+        Map<String, Object> body = contract("2027-01-01", "2027-12-31");
+        body.put("contractType", "PERMANENT");
+
+        postContract(employee.getId(), body)
+                .statusCode(400)
+                .body("message", equalTo("Permanent contracts can't have an end date"));
+
+        assertThat(contractRepository.count()).isZero();
+    }
+
+    @Test
+    void createContract_fixedTermWithoutEndDate_returns400() {
+        Map<String, Object> body = contract("2027-01-01", null);
+        body.put("contractType", "CONTRACT");
+
+        postContract(employee.getId(), body)
+                .statusCode(400)
+                .body("message", equalTo("Fixed-term contracts must have an end date"));
+
+        assertThat(contractRepository.count()).isZero();
     }
 
     @Test
